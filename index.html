@@ -2,57 +2,728 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My First Website</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f8f4ed;
-      color: #30251e;
-      text-align: center;
-    }
-    header {
-      background: #543b2d;
-      color: white;
-      padding: 65px 20px;
-    }
-    h1 { font-size: 42px; }
-    section { padding: 35px 20px; }
-    .button {
-      display: inline-block;
-      background: #a36b43;
-      color: white;
-      padding: 13px 25px;
-      border-radius: 8px;
-      text-decoration: none;
-    }
-    footer {
-      background: #543b2d;
-      color: white;
-      padding: 20px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Portfolio | Equilibrium</title>
+
+    <meta name="description" content="Welcome to my personal portfolio. Discover my background, skills, projects, and experiences.">
+
+    <style>
+        /* GENERAL SETTINGS */
+        :root {
+            --brown: #543b2d;
+            --dark: #30251e;
+            --accent: #a36b43;
+            --cream: #f8f4ed;
+            --white: #ffffff;
+            --light-brown: #e9dfd2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background: var(--cream);
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: var(--brown);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .menu-toggle {
+            display: none;
+            border: none;
+            background: none;
+            color: var(--brown);
+            font-size: 27px;
+            cursor: pointer;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 570px;
+            background: var(--brown);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            text-align: left;
+        }
+
+        .hero-content {
+            padding: 90px 0;
+            max-width: 750px;
+        }
+
+        .hero-tag {
+            color: #e7c5a6;
+            letter-spacing: 3px;
+            font-size: 13px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 7vw, 76px);
+            line-height: 1.15;
+            margin: 20px 0;
+        }
+
+        .hero h1 span {
+            color: #d7aa83;
+        }
+
+        .hero p {
+            max-width: 600px;
+            color: #eee1d5;
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 13px 27px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #bd855c;
+            transform: translateY(-3px);
+        }
+
+        .outline-button {
+            background: transparent;
+            border: 1px solid white;
+            margin-left: 10px;
+        }
+
+        /* GENERAL SECTIONS */
+        section {
+            padding: 85px 0;
+            scroll-margin-top: 70px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading span {
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .section-heading h2 {
+            font-size: 35px;
+            margin-top: 8px;
+            color: var(--brown);
+        }
+
+        /* ABOUT */
+        .about-content {
+            max-width: 750px;
+            margin: auto;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .about-content p {
+            margin-bottom: 18px;
+        }
+
+        /* SKILLS */
+        .skills {
+            background: var(--light-brown);
+        }
+
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: var(--white);
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .skill-card h3 {
+            color: var(--brown);
+            margin-bottom: 10px;
+        }
+
+        .skill-card p {
+            font-size: 14px;
+            color: #71645b;
+        }
+
+        .skill-icon {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        /* PROJECTS */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            border: 1px solid #eadfd4;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .project-card small {
+            color: var(--accent);
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .project-card h3 {
+            margin: 12px 0;
+            color: var(--brown);
+        }
+
+        .project-card p {
+            color: #71645b;
+            font-size: 15px;
+        }
+
+        /* ACHIEVEMENTS */
+        .achievements {
+            background: var(--light-brown);
+        }
+
+        .achievement-list {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .achievement-item {
+            background: white;
+            padding: 22px;
+            margin-bottom: 15px;
+            border-left: 5px solid var(--accent);
+            border-radius: 5px;
+        }
+
+        .achievement-item h3 {
+            color: var(--brown);
+        }
+
+        /* CONTACT */
+        .contact {
+            background: var(--brown);
+            color: white;
+            text-align: center;
+        }
+
+        .contact .section-heading h2 {
+            color: white;
+        }
+
+        .contact p {
+            max-width: 550px;
+            margin: 0 auto 25px;
+            color: #eee1d5;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #30251e;
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        /* ANIMATION */
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* MOBILE RESPONSIVENESS */
+        @media (max-width: 768px) {
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 65px;
+                left: 0;
+                width: 100%;
+                background: var(--cream);
+                flex-direction: column;
+                padding: 25px;
+                gap: 18px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.08);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero {
+                min-height: 500px;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+            }
+
+            .skill-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 65px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .skill-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 39px;
+            }
+
+            .outline-button {
+                margin: 12px 0 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+    </style>
 </head>
+
 <body>
 
-  <header>
-    <h1>Welcome to My Website!</h1>
-    <p>My first project using GitHub</p>
-  </header>
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container nav-content">
 
-  <section>
-    <h2>About Me</h2>
-    <p>I am learning how to create websites and digital projects.</p>
-    <a class="button" href="mailto:example@email.com">
-      Contact Me
-    </a>
-  </section>
+            <a href="#home" class="logo">EQUILIBRIUM.</a>
 
-  <footer>
-    <p>My First Website | 2026</p>
-  </footer>
+            <button class="menu-toggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="navLinks">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+        </div>
+    </nav>
+
+
+    <!-- HERO -->
+    <header class="hero" id="home">
+        <div class="container hero-content reveal">
+
+            <span class="hero-tag">WELCOME TO MY PERSONAL SPACE</span>
+
+            <h1>
+                Hello, I'm <span>Your Name.</span>
+            </h1>
+
+            <p>
+                A student, aspiring professional, and lifelong learner
+                passionate about creativity, leadership, business,
+                and discovering new opportunities.
+            </p>
+
+            <a href="#about" class="button">Explore My Journey</a>
+
+            <a href="#projects" class="button outline-button">
+                View My Work
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="container reveal">
+
+            <div class="section-heading">
+                <span>GET TO KNOW ME</span>
+                <h2>About Me</h2>
+            </div>
+
+            <div class="about-content">
+                <p>
+                    Welcome to my personal portfolio!
+                    This is a space where I share my journey,
+                    experiences, interests, and accomplishments.
+                </p>
+
+                <p>
+                    I believe that learning is a continuous process.
+                    Every experience provides an opportunity to grow,
+                    improve, and discover what I can contribute.
+                </p>
+
+                <p>
+                    Through education, creativity, and collaboration,
+                    I continue to develop my skills and work toward
+                    my personal and professional goals.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- SKILLS -->
+    <section class="skills" id="skills">
+        <div class="container reveal">
+
+            <div class="section-heading">
+                <span>WHAT I BRING</span>
+                <h2>Skills & Interests</h2>
+            </div>
+
+            <div class="skill-grid">
+
+                <div class="skill-card">
+                    <div class="skill-icon">💼</div>
+                    <h3>Business</h3>
+                    <p>Interested in business development,
+                    entrepreneurship, and marketing.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🤝</div>
+                    <h3>Leadership</h3>
+                    <p>Teamwork, collaboration,
+                    and organizational involvement.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">📷</div>
+                    <h3>Photography</h3>
+                    <p>Creative storytelling
+                    through visual content.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">✍️</div>
+                    <h3>Communication</h3>
+                    <p>Writing, presenting,
+                    and sharing meaningful ideas.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">💡</div>
+                    <h3>Creativity</h3>
+                    <p>Exploring new ideas
+                    and developing solutions.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">📊</div>
+                    <h3>Management</h3>
+                    <p>Planning, organizing,
+                    and coordinating activities.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <div class="container reveal">
+
+            <div class="section-heading">
+                <span>MY EXPERIENCES</span>
+                <h2>Featured Projects</h2>
+            </div>
+
+            <div class="project-grid">
+
+                <div class="project-card">
+                    <small>PROJECT 01</small>
+                    <h3>Business & Marketing</h3>
+                    <p>
+                        A collection of business activities,
+                        marketing experiences, and entrepreneurial
+                        projects.
+                    </p>
+                </div>
+
+                <div class="project-card">
+                    <small>PROJECT 02</small>
+                    <h3>Leadership & Organization</h3>
+                    <p>
+                        Experiences in student leadership,
+                        organizational activities, and teamwork.
+                    </p>
+                </div>
+
+                <div class="project-card">
+                    <small>PROJECT 03</small>
+                    <h3>Community Initiatives</h3>
+                    <p>
+                        Participation in projects that promote
+                        collaboration, responsibility, and community
+                        involvement.
+                    </p>
+                </div>
+
+                <div class="project-card">
+                    <small>PROJECT 04</small>
+                    <h3>Creative Works</h3>
+                    <p>
+                        Photography, digital projects,
+                        creative concepts, and visual storytelling.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ACHIEVEMENTS -->
+    <section class="achievements" id="achievements">
+        <div class="container reveal">
+
+            <div class="section-heading">
+                <span>MILESTONES</span>
+                <h2>Achievements & Experiences</h2>
+            </div>
+
+            <div class="achievement-list">
+
+                <div class="achievement-item">
+                    <h3>Academic Achievements</h3>
+                    <p>Add your academic awards and recognitions here.</p>
+                </div>
+
+                <div class="achievement-item">
+                    <h3>Leadership Experiences</h3>
+                    <p>Add your organizational roles and leadership experiences here.</p>
+                </div>
+
+                <div class="achievement-item">
+                    <h3>Personal Milestones</h3>
+                    <p>Share important experiences and milestones in your journey.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <div class="container reveal">
+
+            <div class="section-heading">
+                <span>LET'S CONNECT</span>
+                <h2>Contact Me</h2>
+            </div>
+
+            <p>
+                Thank you for visiting my personal portfolio.
+                I'm always open to meaningful connections,
+                collaborations, and new opportunities.
+            </p>
+
+            <a href="mailto:your-email@example.com" class="button">
+                Send Me an Email
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>
+                &copy; <span id="year"></span> Equilibrium.
+                All rights reserved.
+            </p>
+            <p>Designed with purpose and creativity.</p>
+        </div>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // AUTOMATIC YEAR
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+
+        // MOBILE NAVIGATION
+        const menuToggle = document.querySelector(".menu-toggle");
+        const navLinks = document.querySelector(".nav-links");
+
+        menuToggle.addEventListener("click", () => {
+
+            const isOpen = navLinks.classList.toggle("active");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+            menuToggle.textContent = isOpen ? "✕" : "☰";
+
+        });
+
+        // CLOSE MENU AFTER CLICKING A LINK
+        document.querySelectorAll(".nav-links a").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                navLinks.classList.remove("active");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.textContent = "☰";
+
+            });
+
+        });
+
+
+        // SCROLL REVEAL ANIMATION
+        const observer = new IntersectionObserver((entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.12
+        });
+
+        document.querySelectorAll(".reveal").forEach(element => {
+            observer.observe(element);
+        });
+
+    </script>
 
 </body>
 </html>
