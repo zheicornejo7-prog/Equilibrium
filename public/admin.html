@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Publishing Desk — Equilibrium</title><link rel="stylesheet" href="/styles.css"></head>
+<body><header class="site-header"><a class="brand" href="/">EQUILIBRIUM<span>.</span></a><nav><a href="/">Public website</a></nav></header>
+<main class="admin-shell"><p class="eyebrow">PRIVATE EDITORIAL WORKSPACE</p><h1 class="article-title">Publishing desk</h1><p>Generate article drafts, review their sources and content, then approve the ones you want to publish.</p>
+<section class="admin-panel"><h2>Administrator access</h2><label for="token">Admin token</label><input id="token" type="password" autocomplete="off" placeholder="Paste your admin token for this session"><button id="connect">Connect</button><p class="article-meta">The token is kept only in this page's memory and is not saved to your browser.</p></section>
+<section class="admin-panel" id="generator" hidden><h2>Generate a new draft</h2><label for="category">Category</label><select id="category"><option>Education</option><option>Business</option><option>Technology & AI</option><option>Productivity</option></select><label for="topic">Optional topic (leave blank for AI topic discovery)</label><input id="topic" maxlength="180" placeholder="e.g. How to evaluate AI study tools"><button id="generate">Generate draft</button><div id="status" role="status"></div></section>
+<section class="admin-panel" id="drafts-panel" hidden><div class="section-heading"><h2>Drafts awaiting review</h2><button class="secondary" id="refresh">Refresh</button></div><div id="drafts"></div></section>
+</main><script src="/admin.js" defer></script></body></html>

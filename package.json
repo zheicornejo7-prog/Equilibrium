@@ -1,0 +1,19 @@
+
+{
+  "name": "equilibrium-v2",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI-assisted knowledge hub with human-approved publishing",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "wrangler pages dev dist",
+    "deploy": "wrangler pages deploy dist"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

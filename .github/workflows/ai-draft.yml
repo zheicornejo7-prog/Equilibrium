@@ -1,0 +1,51 @@
+name: Equilibrium AI draft generator
+
+on:
+  workflow_dispatch:
+    inputs:
+      category:
+        description: Article category
+        required: true
+        type: choice
+        options:
+          - Education
+          - Business
+          - Technology & AI
+          - Productivity
+  schedule:
+    - cron: "0 1 * * 1,3,5"
+
+permissions:
+  contents: read
+
+jobs:
+  generate-draft:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate a draft for editorial review
+        env:
+          API_URL: ${{ secrets.EQUILIBRIUM_API_URL }}
+          ADMIN_TOKEN: ${{ secrets.EQUILIBRIUM_ADMIN_TOKEN }}
+          MANUAL_CATEGORY: ${{ inputs.category }}
+        run: |
+          set -euo pipefail
+          if [ -z "${API_URL:-}" ] || [ -z "${ADMIN_TOKEN:-}" ]; then
+            echo "Missing EQUILIBRIUM_API_URL or EQUILIBRIUM_ADMIN_TOKEN repository secrets."
+            exit 1
+          fi
+          if [ -n "${MANUAL_CATEGORY:-}" ]; then
+            CATEGORY="$MANUAL_CATEGORY"
+          else
+            DAY="$(date -u +%u)"
+            case "$DAY" in
+              1) CATEGORY="Education" ;;
+              3) CATEGORY="Business" ;;
+              5) CATEGORY="Technology & AI" ;;
+              *) CATEGORY="Productivity" ;;
+            esac
+          fi
+          curl --fail-with-body --silent --show-error \
+            -X POST "${API_URL%/}/api/drafts/generate" \
+            -H "Authorization: Bearer ${ADMIN_TOKEN}" \
+            -H "Content-Type: application/json" \
+            -d "{\"category\":\"${CATEGORY}\",\"topic\":\"\"}"

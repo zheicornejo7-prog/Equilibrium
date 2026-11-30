@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Equilibrium makes useful knowledge easier to discover, understand, and apply.">
+  <meta name="theme-color" content="#493326">
+  <title>Equilibrium — Knowledge. Clarity. Opportunity.</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">EQUILIBRIUM<span>.</span></a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">☰</button>
+    <nav id="main-nav">
+      <a href="#explore">Explore</a>
+      <a href="#latest">Latest</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A KNOWLEDGE & RESOURCE HUB</p>
+        <h1>Knowledge for a more <em>informed</em> everyday.</h1>
+        <p class="hero-text">Explore clear explanations, practical guides, and thoughtful resources across education, business, technology, and productivity.</p>
+        <a class="button button-light" href="#explore">Explore the library <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-mark" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="orbit-core">E.</div>
+      </div>
+    </section>
+
+    <section class="intro section-wrap" id="about">
+      <p class="eyebrow">WHY EQUILIBRIUM</p>
+      <h2>Useful information.<br><em>Made easier to understand.</em></h2>
+      <p>We organize ideas into approachable resources so you can learn something new, make better-informed decisions, and explore opportunities at your own pace.</p>
+    </section>
+
+    <section class="section-wrap" id="explore">
+      <div class="section-heading">
+        <div><p class="eyebrow">EXPLORE BY INTEREST</p><h2>Find your next insight.</h2></div>
+      </div>
+      <div class="category-grid">
+        <button class="category-card" data-category="Education"><span class="category-icon">01</span><strong>Education</strong><small>Learning, study skills, and useful resources</small></button>
+        <button class="category-card" data-category="Business"><span class="category-icon">02</span><strong>Business</strong><small>Entrepreneurship, marketing, and business basics</small></button>
+        <button class="category-card" data-category="Technology & AI"><span class="category-icon">03</span><strong>Technology & AI</strong><small>Digital tools, AI literacy, and technology</small></button>
+        <button class="category-card" data-category="Productivity"><span class="category-icon">04</span><strong>Productivity</strong><small>Planning, organization, and better workflows</small></button>
+      </div>
+    </section>
+
+    <section class="section-wrap latest-section" id="latest">
+      <div class="section-heading latest-heading">
+        <div><p class="eyebrow">THE KNOWLEDGE LIBRARY</p><h2>Latest articles</h2></div>
+        <label class="search-box"><span class="sr-only">Search articles</span><input id="search" type="search" placeholder="Search the library…"></label>
+      </div>
+      <div class="filter-row" id="filters">
+        <button class="filter active" data-filter="All">All</button>
+        <button class="filter" data-filter="Education">Education</button>
+        <button class="filter" data-filter="Business">Business</button>
+        <button class="filter" data-filter="Technology & AI">Technology & AI</button>
+        <button class="filter" data-filter="Productivity">Productivity</button>
+      </div>
+      <div class="article-grid" id="article-grid" aria-live="polite">
+        <div class="empty-state"><span class="empty-symbol">E.</span><h3>Your knowledge library starts here.</h3><p>New articles will appear here after they have been researched, reviewed, and approved for publication.</p></div>
+      </div>
+    </section>
+
+    <section class="newsletter section-wrap">
+      <div><p class="eyebrow">STAY CURIOUS</p><h2>Keep learning.<br><em>Keep exploring.</em></h2></div>
+      <p>Equilibrium is being built as a growing library of useful, accessible knowledge. Visit again as new resources are published.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand brand-footer" href="/">EQUILIBRIUM<span>.</span></a>
+    <p>Knowledge. Clarity. Opportunity.</p>
+    <div class="footer-links"><a href="/about.html">About</a><a href="/editorial.html">Editorial policy</a><a href="/privacy.html">Privacy</a><a href="/disclosure.html">Disclosures</a><a href="/contact.html">Contact</a></div>
+    <small>© <span id="year"></span> Equilibrium. All rights reserved.</small>
+  </footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>
