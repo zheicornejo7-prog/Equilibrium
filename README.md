@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Equilibrium V2
 
 An AI-assisted knowledge hub with a public website and a private editorial workflow. AI creates researched article drafts; an administrator reviews and approves each article before it is published.
@@ -109,3 +110,6 @@ Serve the `dist` directory with any local static server. Cloudflare Pages Functi
 - Add rate limits, monitoring, backup/recovery, and a reviewed privacy/cookie setup before opening the system widely.
 - Never publish unreviewed AI output or use automated traffic/clicks to inflate advertising revenue.
 - Advertising and affiliate accounts have eligibility, age, location, traffic, and payment requirements. Check the current terms before applying.
+=======
+# Equilibrium
+>>>>>>> origin/main

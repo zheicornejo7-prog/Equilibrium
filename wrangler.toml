@@ -1,0 +1,8 @@
+
+name = "equilibrium-v2"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+APP_NAME = "Equilibrium"
+APP_VERSION = "2.0.0"
